@@ -1,0 +1,45 @@
+project:
+  seed: 42
+  sample_size: 9000
+  max_len: 128
+
+dataset:
+  hf_name: "khondoker/SentNoB"
+  label_map:
+    0: "Neutral"
+    1: "Positive"
+    2: "Negative"
+  target_names: ["Neutral", "Positive", "Negative"]
+
+translation:
+  opus_model: "Helsinki-NLP/opus-mt-bn-en"
+  opus_batch_size: 32
+  nllb_model: "facebook/nllb-200-distilled-600M"
+  nllb_src_lang: "ben_Beng"
+  nllb_tgt_lang: "eng_Latn"
+  nllb_batch_size: 16
+  google_delay: 0.5
+  google_max_retries: 3
+
+training:
+  epochs: 3
+  batch_size: 16
+  warmup_steps: 100
+  weight_decay: 0.01
+  models:
+    banglabert:
+      model_name: "csebuetnlp/banglabert"
+      label_name: "BanglaBERT (Direct)"
+    xlmr:
+      model_name: "xlm-roberta-base"
+      label_name: "XLM-RoBERTa (Direct)"
+    mbert_opus:
+      model_name: "bert-base-multilingual-cased"
+      label_name: "mBERT (OPUS MT)"
+    mbert_nllb:
+      model_name: "bert-base-multilingual-cased"
+      label_name: "mBERT (NLLB-200 MT)"
+
+paths:
+  data_dir: "data"
+  results_dir: "results"

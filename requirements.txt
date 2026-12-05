@@ -1,0 +1,17 @@
+transformers
+accelerate
+datasets
+evaluate
+sacrebleu
+bert-score
+sentencepiece
+scikit-learn
+pandas
+numpy
+matplotlib
+seaborn
+googletrans-py
+protobuf
+torch
+tqdm
+pyyaml
